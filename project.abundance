@@ -25,11 +25,11 @@
       "uniqueID": "id-76620",
       "ioValues": [
         {
-          "name": "Shape 1",
+          "name": "Shape 2",
           "ioValue": null
         },
         {
-          "name": "Shape 2",
+          "name": "Shape 3",
           "ioValue": null
         }
       ]
@@ -880,18 +880,15 @@
     },
     {
       "atomType": "GitHubMolecule",
-      "x": 0.7356770833333334,
-      "y": 0.16571428571428573,
+      "x": 0.5651041666666666,
+      "y": 0.3257142857142857,
       "uniqueID": "id-76660",
       "name": "util.RotateAround",
       "ioValues": [
         {
-          "name": "PivotPoint",
-          "ioValue": 10
-        },
-        {
           "name": "X",
-          "ioValue": -90
+          "ioValue": 90,
+          "currentEquation": "90"
         },
         {
           "name": "Y",
@@ -928,12 +925,8 @@
               "ioValue": "__GEOMETRY_INPUT__"
             },
             {
-              "name": "pivotPoint",
-              "ioValue": 10
-            },
-            {
               "name": "x",
-              "ioValue": -90
+              "ioValue": 90
             },
             {
               "name": "y",
@@ -1544,8 +1537,8 @@
     },
     {
       "atomType": "GitHubMolecule",
-      "x": 0.66015625,
-      "y": 0.7342857142857142,
+      "x": 0.4889322916666667,
+      "y": 0.7599999999999999,
       "uniqueID": "id-76918",
       "name": "crv.Point",
       "ioValues": [
@@ -1555,11 +1548,13 @@
         },
         {
           "name": "Y",
-          "ioValue": 0
+          "ioValue": -100,
+          "currentEquation": "-100"
         },
         {
           "name": "Z",
-          "ioValue": -639.45000007
+          "ioValue": 180,
+          "currentEquation": "180"
         }
       ],
       "topLevel": false,
@@ -1595,11 +1590,11 @@
             },
             {
               "name": "y",
-              "ioValue": 0
+              "ioValue": -100
             },
             {
               "name": "z",
-              "ioValue": -639.45000007
+              "ioValue": 180
             }
           ],
           "interpreterVersion": 1,
@@ -1697,31 +1692,6 @@
           "ioValue": -639.45000007
         }
       ]
-    },
-    {
-      "atomType": "Rotate",
-      "x": 0.5638020833333333,
-      "y": 0.3485714285714286,
-      "uniqueID": "id-76939",
-      "ioValues": [
-        {
-          "name": "geometry",
-          "ioValue": "__GEOMETRY_INPUT__"
-        },
-        {
-          "name": "x-axis degrees",
-          "ioValue": -90,
-          "currentEquation": "-90"
-        },
-        {
-          "name": "y-axis degrees",
-          "ioValue": 0
-        },
-        {
-          "name": "z-axis degrees",
-          "ioValue": 0
-        }
-      ]
     }
   ],
   "allConnectors": [
@@ -1761,13 +1731,13 @@
       "ap2ID": "id-76660"
     },
     {
-      "ap2Name": "geometry",
-      "ap1ID": "id-76652",
-      "ap2ID": "id-76939"
+      "ap2Name": "Shape 3",
+      "ap1ID": "id-76656",
+      "ap2ID": "id-76620"
     },
     {
       "ap2Name": "Shape 2",
-      "ap1ID": "id-76656",
+      "ap1ID": "id-76660",
       "ap2ID": "id-76620"
     },
     {
@@ -1781,24 +1751,19 @@
       "ap2ID": "id-76908"
     },
     {
-      "ap2Name": "Z",
-      "ap1ID": "id-76908",
-      "ap2ID": "id-76918"
-    },
-    {
       "ap2Name": "zDist",
       "ap1ID": "id-76908",
       "ap2ID": "id-76933"
     },
     {
+      "ap2Name": "PivotPoint",
+      "ap1ID": "id-76918",
+      "ap2ID": "id-76660"
+    },
+    {
       "ap2Name": "ShapeToExplode",
       "ap1ID": "id-76933",
       "ap2ID": "id-76647"
-    },
-    {
-      "ap2Name": "Shape 1",
-      "ap1ID": "id-76939",
-      "ap2ID": "id-76620"
     }
   ],
   "unitsKey": "MM",
