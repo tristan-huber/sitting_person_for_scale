@@ -1384,30 +1384,6 @@
       "lastReloadedFromGithubAt": 1786557472208
     },
     {
-      "atomType": "Move",
-      "x": 0.8053385416666666,
-      "y": 0.6114285714285714,
-      "uniqueID": "id-76883",
-      "ioValues": [
-        {
-          "name": "geometry",
-          "ioValue": "__GEOMETRY_INPUT__"
-        },
-        {
-          "name": "xDist",
-          "ioValue": 0
-        },
-        {
-          "name": "yDist",
-          "ioValue": 0
-        },
-        {
-          "name": "zDist",
-          "ioValue": 0
-        }
-      ]
-    },
-    {
       "atomType": "Rotate",
       "x": 0.25390625,
       "y": 0.49142857142857144,
@@ -1699,11 +1675,6 @@
       "ap2Name": "number or geometry",
       "ap1ID": "id-76620",
       "ap2ID": "id-76618"
-    },
-    {
-      "ap2Name": "geometry",
-      "ap1ID": "id-76620",
-      "ap2ID": "id-76883"
     },
     {
       "ap2Name": "geometry",
