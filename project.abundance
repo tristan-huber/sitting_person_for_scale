@@ -35,6 +35,68 @@
       ]
     },
     {
+      "atomType": "Rotate",
+      "x": 0.25390625,
+      "y": 0.49142857142857144,
+      "uniqueID": "id-76889",
+      "ioValues": [
+        {
+          "name": "geometry",
+          "ioValue": "__GEOMETRY_INPUT__"
+        },
+        {
+          "name": "x-axis degrees",
+          "ioValue": 0
+        },
+        {
+          "name": "y-axis degrees",
+          "ioValue": 90
+        },
+        {
+          "name": "z-axis degrees",
+          "ioValue": 0
+        }
+      ]
+    },
+    {
+      "atomType": "Equation",
+      "x": 0.3470052083333333,
+      "y": 0.8,
+      "uniqueID": "id-76908",
+      "name": "-0.35 * x",
+      "ioValues": [
+        {
+          "name": "x",
+          "ioValue": 1827.0000002000002
+        }
+      ],
+      "currentEquation": "-0.35 * x"
+    },
+    {
+      "atomType": "Move",
+      "x": 0.369140625,
+      "y": 0.5828571428571429,
+      "uniqueID": "id-76933",
+      "ioValues": [
+        {
+          "name": "geometry",
+          "ioValue": "__GEOMETRY_INPUT__"
+        },
+        {
+          "name": "xDist",
+          "ioValue": 0
+        },
+        {
+          "name": "yDist",
+          "ioValue": 0
+        },
+        {
+          "name": "zDist",
+          "ioValue": -639.45000007
+        }
+      ]
+    },
+    {
       "atomType": "GitHubMolecule",
       "x": 0.16380208333333335,
       "y": 0.6857142857142856,
@@ -622,8 +684,8 @@
         },
         {
           "atomType": "Input",
-          "x": 0.0231,
-          "y": 0.14,
+          "x": 0.025384615384615384,
+          "y": 0.15384615384615385,
           "uniqueID": "id-76650",
           "name": "ShapeToExplode",
           "type": "geometry"
@@ -688,8 +750,8 @@
     },
     {
       "atomType": "GitHubMolecule",
-      "x": 0.4516927083333333,
-      "y": 0.21857142857142858,
+      "x": 0.5377604166666666,
+      "y": 0.14583333333333334,
       "uniqueID": "id-76652",
       "name": "ExtractParts",
       "ioValues": [
@@ -714,14 +776,11 @@
         },
         {
           "atomType": "Input",
-          "x": 0.0231,
-          "y": 0.14,
+          "x": 0.025384615384615384,
+          "y": 0.15384615384615385,
           "uniqueID": "id-76654",
           "type": "partselect",
-          "selectedLeafIndexes": [
-            4,
-            5
-          ]
+          "selectedLeafIndexes": []
         },
         {
           "atomType": "Code",
@@ -783,13 +842,13 @@
     },
     {
       "atomType": "GitHubMolecule",
-      "x": 0.4393229166666666,
-      "y": 0.4585714285714286,
-      "uniqueID": "id-76656",
-      "name": "ExtractParts",
+      "x": 0.2708333333333333,
+      "y": 0.8428571428571429,
+      "uniqueID": "id-76899",
+      "name": "Width",
       "ioValues": [
         {
-          "name": "Input",
+          "name": "Shape",
           "ioValue": "__GEOMETRY_INPUT__"
         }
       ],
@@ -799,7 +858,7 @@
           "atomType": "Output",
           "x": 0.98,
           "y": 0.5,
-          "uniqueID": "id-76657",
+          "uniqueID": "id-76896",
           "ioValues": [
             {
               "name": "number or geometry",
@@ -809,74 +868,197 @@
         },
         {
           "atomType": "Input",
-          "x": 0.0231,
-          "y": 0.14,
-          "uniqueID": "id-76658",
-          "type": "partselect",
-          "selectedLeafIndexes": [
-            2,
-            3,
-            1,
-            0
-          ]
+          "x": 0.025384615384615384,
+          "y": 0.15384615384615385,
+          "uniqueID": "id-76897",
+          "name": "Shape",
+          "type": "geometry"
         },
         {
           "atomType": "Code",
-          "x": 0.3912760416666667,
-          "y": 0.7742857142857142,
-          "uniqueID": "id-76659",
+          "x": 0.380178716490658,
+          "y": 0.47632311977715874,
+          "uniqueID": "id-76898",
           "ioValues": [
             {
-              "name": "input",
+              "name": "A",
               "ioValue": "__GEOMETRY_INPUT__"
             }
           ],
-          "interpreterVersion": 1,
-          "code": "function run(input: Assembly) {\n  const res = input.onLeafs((leaf) => {\n    if (leaf.selection?.part && leaf.selection.part) {\n      return leaf;\n    } else {\n      return null;\n    }\n  })\n  console.log(res)\n  return res;\n}",
-          "compiledCode": "\"use strict\";\nfunction run(input) {\n    const res = input.onLeafs((leaf) => {\n        if (leaf.selection?.part && leaf.selection.part) {\n            return leaf;\n        }\n        else {\n            return null;\n        }\n    });\n    console.log(res);\n    return res;\n}\n"
+          "interpreterVersion": 0,
+          "code": "/**\n Inputs for this Code Atom:\n - Takes a single geometry input \"A\" and returns its width (X size) as measured by the bounding box.\n*/\nInputs = [\n  { inputName: \"A\", type: \"geometry\", defaultValue: null }\n]\n\nif (!A) {\n  // No input provided — return null to indicate absence.\n  return null\n}\n\n// Get bounding box of A. boundsA.min and boundsA.max are arrays [x, y, z]\nlet boundsA = await GetBounds(A);\nlet min = boundsA.min;\nlet max = boundsA.max;\n\n// Compute width along X (maxX - minX)\nlet width = max[0] - min[0];\n\n// Ensure a non-negative numeric result\nwidth = typeof width === 'number' && isFinite(width) ? Math.max(0, width) : null;\n\nreturn width;"
         }
       ],
       "allConnectors": [
         {
-          "ap2Name": "input",
-          "ap1ID": "id-76658",
-          "ap2ID": "id-76659"
+          "ap2Name": "A",
+          "ap1ID": "id-76897",
+          "ap2ID": "id-76898"
         },
         {
           "ap2Name": "number or geometry",
-          "ap1ID": "id-76659",
-          "ap2ID": "id-76657"
+          "ap1ID": "id-76898",
+          "ap2ID": "id-76896"
         }
       ],
       "parentRepo": {
-        "lastFoundGit": "2026-08-12T10:23:38.987Z",
+        "lastFoundGit": "2026-08-19T18:23:39.128Z",
         "privateRepo": false,
-        "repoName": "ExtractParts",
-        "dateCreated": "2026-07-24T20:42:33Z",
+        "repoName": "Width",
+        "dateCreated": "2025-12-04T20:14:11Z",
         "likes": 0,
-        "readMe": "https://raw.githubusercontent.com/tristan-huber/ExtractParts/master/README.md?sanitize=true",
-        "yyyy": 2026,
-        "topMoleculeID": "id-34890",
+        "readMe": "https://raw.githubusercontent.com/BarbourSmith/Width/master/README.md?sanitize=true",
+        "yyyy": 2025,
+        "topMoleculeID": "id-386",
         "githubMoleculesUsed": [],
-        "html_url": "https://github.com/tristan-huber/ExtractParts",
+        "html_url": "https://github.com/BarbourSmith/Width",
+        "topics": [],
+        "pullRequests": [],
+        "parentRepo": null,
+        "forks": 0,
+        "dateModified": "739589",
+        "ranking": 6.6,
+        "searchField": "width barboursmith takes a shape and returns the width as measured by the shapes bounding box in the x direction ",
+        "owner": "BarbourSmith",
+        "description": "Takes a shape and returns the width as measured by the shapes bounding box in the X direction",
+        "contentURL": "https://raw.githubusercontent.com/BarbourSmith/Width/master/project.abundance?sanitize=true",
+        "svgURL": "https://raw.githubusercontent.com/BarbourSmith/Width/master/project.svg?sanitize=true",
+        "isLocal": false
+      },
+      "unitsKey": "MM",
+      "fileTypeVersion": 1,
+      "lastReloadedFromGithubAt": 1787180395260
+    },
+    {
+      "atomType": "GitHubMolecule",
+      "x": 0.4889322916666667,
+      "y": 0.7599999999999999,
+      "uniqueID": "id-76918",
+      "name": "crv.Point",
+      "ioValues": [
+        {
+          "name": "X",
+          "ioValue": 0
+        },
+        {
+          "name": "Y",
+          "ioValue": -100
+        },
+        {
+          "name": "Z",
+          "ioValue": 180
+        }
+      ],
+      "topLevel": false,
+      "allAtoms": [
+        {
+          "atomType": "Output",
+          "x": 0.98,
+          "y": 0.5,
+          "uniqueID": "id-76913",
+          "ioValues": [
+            {
+              "name": "number or geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ]
+        },
+        {
+          "atomType": "Input",
+          "x": 0.025384615384615384,
+          "y": 0.15384615384615385,
+          "uniqueID": "id-76914",
+          "name": "X"
+        },
+        {
+          "atomType": "Code",
+          "x": 0.2688802083333333,
+          "y": 0.42857142857142855,
+          "uniqueID": "id-76915",
+          "ioValues": [
+            {
+              "name": "x",
+              "ioValue": 0
+            },
+            {
+              "name": "y",
+              "ioValue": -100
+            },
+            {
+              "name": "z",
+              "ioValue": 180
+            }
+          ],
+          "interpreterVersion": 1,
+          "code": "\nfunction run(x: number = 0, y: number = 0, z: number = 0) {\n  return replicad.makeVertex([x,y,z])\n}",
+          "compiledCode": "\"use strict\";\nfunction run(x = 0, y = 0, z = 0) {\n    return replicad.makeVertex([x, y, z]);\n}\n"
+        },
+        {
+          "atomType": "Input",
+          "x": 0.025384615384615384,
+          "y": 0.24615384615384617,
+          "uniqueID": "id-76916",
+          "name": "Y"
+        },
+        {
+          "atomType": "Input",
+          "x": 0.025384615384615384,
+          "y": 0.3384615384615385,
+          "uniqueID": "id-76917",
+          "name": "Z"
+        }
+      ],
+      "allConnectors": [
+        {
+          "ap2Name": "x",
+          "ap1ID": "id-76914",
+          "ap2ID": "id-76915"
+        },
+        {
+          "ap2Name": "number or geometry",
+          "ap1ID": "id-76915",
+          "ap2ID": "id-76913"
+        },
+        {
+          "ap2Name": "y",
+          "ap1ID": "id-76916",
+          "ap2ID": "id-76915"
+        },
+        {
+          "ap2Name": "z",
+          "ap1ID": "id-76917",
+          "ap2ID": "id-76915"
+        }
+      ],
+      "parentRepo": {
+        "lastFoundGit": "2026-08-19T18:23:39.128Z",
+        "privateRepo": false,
+        "repoName": "crv.Point",
+        "dateCreated": "2026-05-08T22:20:14Z",
+        "likes": 0,
+        "readMe": "https://raw.githubusercontent.com/tristan-huber/crv.Point/master/README.md?sanitize=true",
+        "yyyy": 2026,
+        "topMoleculeID": "id-1",
+        "githubMoleculesUsed": [],
+        "html_url": "https://github.com/tristan-huber/crv.Point",
         "topics": [
           "abundance-tool"
         ],
         "pullRequests": [],
         "parentRepo": null,
         "forks": 0,
-        "dateModified": "739821",
-        "ranking": 0.3,
-        "searchField": "extractparts tristan-huber select sub-component parts of an assembly by click and return a new assembly with just the selected parts abundance-tool",
+        "dateModified": "739847",
+        "ranking": 6.9,
+        "searchField": "crv.point tristan-huber simple 3d point defined by it's xyz position abundance-tool",
         "owner": "tristan-huber",
-        "description": "Select sub-component parts of an assembly by click and return a new assembly with just the selected parts",
-        "contentURL": "https://raw.githubusercontent.com/tristan-huber/ExtractParts/master/project.abundance?sanitize=true",
-        "svgURL": "https://raw.githubusercontent.com/tristan-huber/ExtractParts/master/project.svg?sanitize=true",
+        "description": "Simple 3d Point defined by it's xyz position",
+        "contentURL": "https://raw.githubusercontent.com/tristan-huber/crv.Point/master/project.abundance?sanitize=true",
+        "svgURL": "https://raw.githubusercontent.com/tristan-huber/crv.Point/master/project.svg?sanitize=true",
         "isLocal": false
       },
       "unitsKey": "Unitless",
       "fileTypeVersion": 1,
-      "lastReloadedFromGithubAt": 1786557436018
+      "lastReloadedFromGithubAt": 1787180451493
     },
     {
       "atomType": "GitHubMolecule",
@@ -887,8 +1069,7 @@
       "ioValues": [
         {
           "name": "X",
-          "ioValue": 90,
-          "currentEquation": "90"
+          "ioValue": 90
         },
         {
           "name": "Y",
@@ -896,8 +1077,7 @@
         },
         {
           "name": "Z",
-          "ioValue": 0,
-          "currentEquation": "0"
+          "ioValue": 0
         }
       ],
       "topLevel": false,
@@ -943,30 +1123,30 @@
         },
         {
           "atomType": "Input",
-          "x": 0.0231,
-          "y": 0.14,
+          "x": 0.025384615384615384,
+          "y": 0.15384615384615385,
           "uniqueID": "id-76663",
           "name": "PivotPoint",
           "type": "array"
         },
         {
           "atomType": "Input",
-          "x": 0.0231,
-          "y": 0.22400000000000003,
+          "x": 0.025384615384615384,
+          "y": 0.24615384615384617,
           "uniqueID": "id-76664",
           "name": "X"
         },
         {
           "atomType": "Input",
-          "x": 0.0231,
-          "y": 0.30800000000000005,
+          "x": 0.025384615384615384,
+          "y": 0.3384615384615385,
           "uniqueID": "id-76665",
           "name": "Y"
         },
         {
           "atomType": "Input",
-          "x": 0.0231,
-          "y": 0.39200000000000007,
+          "x": 0.025384615384615384,
+          "y": 0.4307692307692308,
           "uniqueID": "id-76666",
           "name": "Z"
         },
@@ -1092,8 +1272,8 @@
         },
         {
           "atomType": "Input",
-          "x": 0.0231,
-          "y": 0.4760000000000001,
+          "x": 0.025384615384615384,
+          "y": 0.5230769230769231,
           "uniqueID": "id-76673",
           "name": "Geometry"
         },
@@ -1181,8 +1361,8 @@
             },
             {
               "atomType": "Input",
-              "x": 0.0231,
-              "y": 0.14,
+              "x": 0.025384615384615384,
+              "y": 0.15384615384615385,
               "uniqueID": "id-76678",
               "name": "X"
             },
@@ -1211,15 +1391,15 @@
             },
             {
               "atomType": "Input",
-              "x": 0.0231,
-              "y": 0.22400000000000003,
+              "x": 0.025384615384615384,
+              "y": 0.24615384615384617,
               "uniqueID": "id-76680",
               "name": "Y"
             },
             {
               "atomType": "Input",
-              "x": 0.0231,
-              "y": 0.30800000000000005,
+              "x": 0.025384615384615384,
+              "y": 0.3384615384615385,
               "uniqueID": "id-76681",
               "name": "Z"
             }
@@ -1384,39 +1564,14 @@
       "lastReloadedFromGithubAt": 1786557472208
     },
     {
-      "atomType": "Rotate",
-      "x": 0.25390625,
-      "y": 0.49142857142857144,
-      "uniqueID": "id-76889",
-      "ioValues": [
-        {
-          "name": "geometry",
-          "ioValue": "__GEOMETRY_INPUT__"
-        },
-        {
-          "name": "x-axis degrees",
-          "ioValue": 0
-        },
-        {
-          "name": "y-axis degrees",
-          "ioValue": 90,
-          "currentEquation": "90"
-        },
-        {
-          "name": "z-axis degrees",
-          "ioValue": 0
-        }
-      ]
-    },
-    {
       "atomType": "GitHubMolecule",
-      "x": 0.2708333333333333,
-      "y": 0.8428571428571429,
-      "uniqueID": "id-76899",
-      "name": "Width",
+      "x": 0.5,
+      "y": 0.6,
+      "uniqueID": "id-77134",
+      "name": "select.Invert",
       "ioValues": [
         {
-          "name": "Shape",
+          "name": "selection",
           "ioValue": "__GEOMETRY_INPUT__"
         }
       ],
@@ -1426,7 +1581,7 @@
           "atomType": "Output",
           "x": 0.98,
           "y": 0.5,
-          "uniqueID": "id-76896",
+          "uniqueID": "id-77131",
           "ioValues": [
             {
               "name": "number or geometry",
@@ -1435,196 +1590,52 @@
           ]
         },
         {
-          "atomType": "Input",
-          "x": 0.0231,
-          "y": 0.14,
-          "uniqueID": "id-76897",
-          "name": "Shape",
-          "type": "geometry"
-        },
-        {
           "atomType": "Code",
-          "x": 0.380178716490658,
-          "y": 0.47632311977715874,
-          "uniqueID": "id-76898",
+          "x": 0.39453125,
+          "y": 0.4828571428571429,
+          "uniqueID": "id-77132",
           "ioValues": [
             {
-              "name": "A",
+              "name": "a1",
               "ioValue": "__GEOMETRY_INPUT__"
-            }
-          ],
-          "interpreterVersion": 0,
-          "code": "/**\n Inputs for this Code Atom:\n - Takes a single geometry input \"A\" and returns its width (X size) as measured by the bounding box.\n*/\nInputs = [\n  { inputName: \"A\", type: \"geometry\", defaultValue: null }\n]\n\nif (!A) {\n  // No input provided — return null to indicate absence.\n  return null\n}\n\n// Get bounding box of A. boundsA.min and boundsA.max are arrays [x, y, z]\nlet boundsA = await GetBounds(A);\nlet min = boundsA.min;\nlet max = boundsA.max;\n\n// Compute width along X (maxX - minX)\nlet width = max[0] - min[0];\n\n// Ensure a non-negative numeric result\nwidth = typeof width === 'number' && isFinite(width) ? Math.max(0, width) : null;\n\nreturn width;"
-        }
-      ],
-      "allConnectors": [
-        {
-          "ap2Name": "A",
-          "ap1ID": "id-76897",
-          "ap2ID": "id-76898"
-        },
-        {
-          "ap2Name": "number or geometry",
-          "ap1ID": "id-76898",
-          "ap2ID": "id-76896"
-        }
-      ],
-      "parentRepo": {
-        "lastFoundGit": "2026-08-19T18:23:39.128Z",
-        "privateRepo": false,
-        "repoName": "Width",
-        "dateCreated": "2025-12-04T20:14:11Z",
-        "likes": 0,
-        "readMe": "https://raw.githubusercontent.com/BarbourSmith/Width/master/README.md?sanitize=true",
-        "yyyy": 2025,
-        "topMoleculeID": "id-386",
-        "githubMoleculesUsed": [],
-        "html_url": "https://github.com/BarbourSmith/Width",
-        "topics": [],
-        "pullRequests": [],
-        "parentRepo": null,
-        "forks": 0,
-        "dateModified": "739589",
-        "ranking": 6.6,
-        "searchField": "width barboursmith takes a shape and returns the width as measured by the shapes bounding box in the x direction ",
-        "owner": "BarbourSmith",
-        "description": "Takes a shape and returns the width as measured by the shapes bounding box in the X direction",
-        "contentURL": "https://raw.githubusercontent.com/BarbourSmith/Width/master/project.abundance?sanitize=true",
-        "svgURL": "https://raw.githubusercontent.com/BarbourSmith/Width/master/project.svg?sanitize=true",
-        "isLocal": false
-      },
-      "unitsKey": "MM",
-      "fileTypeVersion": 1,
-      "lastReloadedFromGithubAt": 1787180395260
-    },
-    {
-      "atomType": "Equation",
-      "x": 0.3470052083333333,
-      "y": 0.8,
-      "uniqueID": "id-76908",
-      "name": "-0.35 * x",
-      "ioValues": [
-        {
-          "name": "x",
-          "ioValue": 1827.0000002000002
-        }
-      ],
-      "currentEquation": "-0.35 * x"
-    },
-    {
-      "atomType": "GitHubMolecule",
-      "x": 0.4889322916666667,
-      "y": 0.7599999999999999,
-      "uniqueID": "id-76918",
-      "name": "crv.Point",
-      "ioValues": [
-        {
-          "name": "X",
-          "ioValue": 0
-        },
-        {
-          "name": "Y",
-          "ioValue": -100,
-          "currentEquation": "-100"
-        },
-        {
-          "name": "Z",
-          "ioValue": 180,
-          "currentEquation": "180"
-        }
-      ],
-      "topLevel": false,
-      "allAtoms": [
-        {
-          "atomType": "Output",
-          "x": 0.98,
-          "y": 0.5,
-          "uniqueID": "id-76913",
-          "ioValues": [
-            {
-              "name": "number or geometry",
-              "ioValue": "__GEOMETRY_INPUT__"
-            }
-          ]
-        },
-        {
-          "atomType": "Input",
-          "x": 0.0231,
-          "y": 0.14,
-          "uniqueID": "id-76914",
-          "name": "X"
-        },
-        {
-          "atomType": "Code",
-          "x": 0.2688802083333333,
-          "y": 0.42857142857142855,
-          "uniqueID": "id-76915",
-          "ioValues": [
-            {
-              "name": "x",
-              "ioValue": 0
-            },
-            {
-              "name": "y",
-              "ioValue": -100
-            },
-            {
-              "name": "z",
-              "ioValue": 180
             }
           ],
           "interpreterVersion": 1,
-          "code": "\nfunction run(x: number = 0, y: number = 0, z: number = 0) {\n  return replicad.makeVertex([x,y,z])\n}",
-          "compiledCode": "\"use strict\";\nfunction run(x = 0, y = 0, z = 0) {\n    return replicad.makeVertex([x, y, z]);\n}\n"
+          "code": "// select.Not\nfunction run(a1: Assembly) {\n  return a1.onLeafs((leaf) => {\n    if (leaf.selection) {\n      leaf.selection.part = !leaf.selection?.part\n    }\n    if (!leaf.is3D()) {\n      return leaf;\n    }\n    if (leaf.selection == undefined) {\n      leaf.selection = { edges: [], faces: [], part: true }\n    }\n    const initialEdges = leaf.selection.edges ?? []\n    const initialFaces = leaf.selection.faces ?? []\n\n    leaf.selection.edges = [...new Array(leaf.geometry.edges.length).keys()].filter((i) => !initialEdges.includes(i))\n    leaf.selection.faces = [...new Array(leaf.geometry.faces.length).keys()].filter((i) => !initialFaces.includes(i))\n    return leaf;\n  })\n}",
+          "compiledCode": "\"use strict\";\n// select.Not\nfunction run(a1) {\n    return a1.onLeafs((leaf) => {\n        if (leaf.selection) {\n            leaf.selection.part = !leaf.selection?.part;\n        }\n        if (!leaf.is3D()) {\n            return leaf;\n        }\n        if (leaf.selection == undefined) {\n            leaf.selection = { edges: [], faces: [], part: true };\n        }\n        const initialEdges = leaf.selection.edges ?? [];\n        const initialFaces = leaf.selection.faces ?? [];\n        leaf.selection.edges = [...new Array(leaf.geometry.edges.length).keys()].filter((i) => !initialEdges.includes(i));\n        leaf.selection.faces = [...new Array(leaf.geometry.faces.length).keys()].filter((i) => !initialFaces.includes(i));\n        return leaf;\n    });\n}\n"
         },
         {
           "atomType": "Input",
-          "x": 0.0231,
-          "y": 0.22400000000000003,
-          "uniqueID": "id-76916",
-          "name": "Y"
-        },
-        {
-          "atomType": "Input",
-          "x": 0.0231,
-          "y": 0.30800000000000005,
-          "uniqueID": "id-76917",
-          "name": "Z"
+          "x": 0.025384615384615384,
+          "y": 0.15384615384615385,
+          "uniqueID": "id-77133",
+          "name": "selection",
+          "type": "geometry"
         }
       ],
       "allConnectors": [
         {
-          "ap2Name": "x",
-          "ap1ID": "id-76914",
-          "ap2ID": "id-76915"
-        },
-        {
           "ap2Name": "number or geometry",
-          "ap1ID": "id-76915",
-          "ap2ID": "id-76913"
+          "ap1ID": "id-77132",
+          "ap2ID": "id-77131"
         },
         {
-          "ap2Name": "y",
-          "ap1ID": "id-76916",
-          "ap2ID": "id-76915"
-        },
-        {
-          "ap2Name": "z",
-          "ap1ID": "id-76917",
-          "ap2ID": "id-76915"
+          "ap2Name": "a1",
+          "ap1ID": "id-77133",
+          "ap2ID": "id-77132"
         }
       ],
       "parentRepo": {
-        "lastFoundGit": "2026-08-19T18:23:39.128Z",
+        "lastFoundGit": "2026-08-28T10:32:27.598Z",
         "privateRepo": false,
-        "repoName": "crv.Point",
-        "dateCreated": "2026-05-08T22:20:14Z",
+        "repoName": "select.Invert",
+        "dateCreated": "2026-08-19T21:57:12Z",
         "likes": 0,
-        "readMe": "https://raw.githubusercontent.com/tristan-huber/crv.Point/master/README.md?sanitize=true",
+        "readMe": "https://raw.githubusercontent.com/tristan-huber/select.Invert/master/README.md?sanitize=true",
         "yyyy": 2026,
-        "topMoleculeID": "id-1",
+        "topMoleculeID": "id-90",
         "githubMoleculesUsed": [],
-        "html_url": "https://github.com/tristan-huber/crv.Point",
+        "html_url": "https://github.com/tristan-huber/select.Invert",
         "topics": [
           "abundance-tool"
         ],
@@ -1632,42 +1643,156 @@
         "parentRepo": null,
         "forks": 0,
         "dateModified": "739847",
-        "ranking": 6.9,
-        "searchField": "crv.point tristan-huber simple 3d point defined by it's xyz position abundance-tool",
+        "ranking": 0.9,
+        "searchField": "select.invert tristan-huber invert the selection on the input assembly. unselected parts become selected, selected parts become unselected. same for edges and faces. a logical not. also works like select all if given an assembly with no selections abundance-tool",
         "owner": "tristan-huber",
-        "description": "Simple 3d Point defined by it's xyz position",
-        "contentURL": "https://raw.githubusercontent.com/tristan-huber/crv.Point/master/project.abundance?sanitize=true",
-        "svgURL": "https://raw.githubusercontent.com/tristan-huber/crv.Point/master/project.svg?sanitize=true",
+        "description": "Invert the selection on the input assembly. Unselected parts become selected, selected parts become unselected. Same for edges and faces. A logical Not. Also works like select all if given an assembly with no selections",
+        "contentURL": "https://raw.githubusercontent.com/tristan-huber/select.Invert/master/project.abundance?sanitize=true",
+        "svgURL": "https://raw.githubusercontent.com/tristan-huber/select.Invert/master/project.svg?sanitize=true",
         "isLocal": false
       },
       "unitsKey": "Unitless",
       "fileTypeVersion": 1,
-      "lastReloadedFromGithubAt": 1787180451493
+      "lastReloadedFromGithubAt": 1787939863125
     },
     {
-      "atomType": "Move",
-      "x": 0.369140625,
-      "y": 0.5828571428571429,
-      "uniqueID": "id-76933",
+      "atomType": "Molecule",
+      "x": 0.439453125,
+      "y": 0.34523809523809523,
+      "uniqueID": "id-77143",
+      "name": "Molecule",
       "ioValues": [
         {
-          "name": "geometry",
+          "name": "Input",
           "ioValue": "__GEOMETRY_INPUT__"
-        },
-        {
-          "name": "xDist",
-          "ioValue": 0
-        },
-        {
-          "name": "yDist",
-          "ioValue": 0,
-          "currentEquation": "0"
-        },
-        {
-          "name": "zDist",
-          "ioValue": -639.45000007
         }
-      ]
+      ],
+      "topLevel": false,
+      "allAtoms": [
+        {
+          "atomType": "Output",
+          "x": 0.98,
+          "y": 0.5,
+          "uniqueID": "id-77145",
+          "ioValues": [
+            {
+              "name": "number or geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ]
+        },
+        {
+          "atomType": "Input",
+          "x": 0.025384615384615384,
+          "y": 0.46726190476190477,
+          "uniqueID": "id-77147",
+          "type": "partselect",
+          "selectedLeafIndexes": [
+            4,
+            5
+          ]
+        }
+      ],
+      "allConnectors": [
+        {
+          "ap2Name": "number or geometry",
+          "ap1ID": "id-77147",
+          "ap2ID": "id-77145"
+        }
+      ],
+      "fileTypeVersion": 1
+    },
+    {
+      "atomType": "GitHubMolecule",
+      "x": 0.5794270833333334,
+      "y": 0.6904761904761905,
+      "uniqueID": "id-77150",
+      "name": "ExtractParts",
+      "ioValues": [
+        {
+          "name": "Input",
+          "ioValue": "__GEOMETRY_INPUT__"
+        }
+      ],
+      "topLevel": false,
+      "allAtoms": [
+        {
+          "atomType": "Output",
+          "x": 0.98,
+          "y": 0.5,
+          "uniqueID": "id-77151",
+          "ioValues": [
+            {
+              "name": "number or geometry",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ]
+        },
+        {
+          "atomType": "Input",
+          "x": 0.025384615384615384,
+          "y": 0.15384615384615385,
+          "uniqueID": "id-77152",
+          "type": "partselect",
+          "selectedLeafIndexes": []
+        },
+        {
+          "atomType": "Code",
+          "x": 0.3912760416666667,
+          "y": 0.7742857142857142,
+          "uniqueID": "id-77153",
+          "ioValues": [
+            {
+              "name": "input",
+              "ioValue": "__GEOMETRY_INPUT__"
+            }
+          ],
+          "interpreterVersion": 1,
+          "code": "function run(input: Assembly) {\n  const res = input.onLeafs((leaf) => {\n    if (leaf.selection?.part && leaf.selection.part) {\n      return leaf;\n    } else {\n      return null;\n    }\n  })\n  console.log(res)\n  return res;\n}",
+          "compiledCode": "\"use strict\";\nfunction run(input) {\n    const res = input.onLeafs((leaf) => {\n        if (leaf.selection?.part && leaf.selection.part) {\n            return leaf;\n        }\n        else {\n            return null;\n        }\n    });\n    console.log(res);\n    return res;\n}\n"
+        }
+      ],
+      "allConnectors": [
+        {
+          "ap2Name": "input",
+          "ap1ID": "id-77152",
+          "ap2ID": "id-77153"
+        },
+        {
+          "ap2Name": "number or geometry",
+          "ap1ID": "id-77153",
+          "ap2ID": "id-77151"
+        }
+      ],
+      "parentRepo": {
+        "lastFoundGit": "2026-08-12T10:23:38.987Z",
+        "privateRepo": false,
+        "repoName": "ExtractParts",
+        "dateCreated": "2026-07-24T20:42:33Z",
+        "likes": 0,
+        "readMe": "https://raw.githubusercontent.com/tristan-huber/ExtractParts/master/README.md?sanitize=true",
+        "yyyy": 2026,
+        "topMoleculeID": "id-34890",
+        "githubMoleculesUsed": [],
+        "html_url": "https://github.com/tristan-huber/ExtractParts",
+        "topics": [
+          "abundance-tool"
+        ],
+        "pullRequests": [],
+        "parentRepo": null,
+        "forks": 0,
+        "dateModified": "739821",
+        "ranking": 0.3,
+        "searchField": "extractparts tristan-huber select sub-component parts of an assembly by click and return a new assembly with just the selected parts abundance-tool",
+        "owner": "tristan-huber",
+        "description": "Select sub-component parts of an assembly by click and return a new assembly with just the selected parts",
+        "contentURL": "https://raw.githubusercontent.com/tristan-huber/ExtractParts/master/project.abundance?sanitize=true",
+        "svgURL": "https://raw.githubusercontent.com/tristan-huber/ExtractParts/master/project.svg?sanitize=true",
+        "isLocal": false
+      },
+      "unitsKey": "Unitless",
+      "fileTypeVersion": 1,
+      "lastReloadedFromGithubAt": 1786557436018
     }
   ],
   "allConnectors": [
@@ -1675,6 +1800,21 @@
       "ap2Name": "number or geometry",
       "ap1ID": "id-76620",
       "ap2ID": "id-76618"
+    },
+    {
+      "ap2Name": "Shape",
+      "ap1ID": "id-76889",
+      "ap2ID": "id-76899"
+    },
+    {
+      "ap2Name": "zDist",
+      "ap1ID": "id-76908",
+      "ap2ID": "id-76933"
+    },
+    {
+      "ap2Name": "ShapeToExplode",
+      "ap1ID": "id-76933",
+      "ap2ID": "id-76647"
     },
     {
       "ap2Name": "geometry",
@@ -1689,12 +1829,7 @@
     {
       "ap2Name": "Input",
       "ap1ID": "id-76647",
-      "ap2ID": "id-76652"
-    },
-    {
-      "ap2Name": "Input",
-      "ap1ID": "id-76647",
-      "ap2ID": "id-76656"
+      "ap2ID": "id-77143"
     },
     {
       "ap2Name": "Geometry",
@@ -1702,29 +1837,9 @@
       "ap2ID": "id-76660"
     },
     {
-      "ap2Name": "Shape 3",
-      "ap1ID": "id-76656",
-      "ap2ID": "id-76620"
-    },
-    {
-      "ap2Name": "Shape 2",
-      "ap1ID": "id-76660",
-      "ap2ID": "id-76620"
-    },
-    {
-      "ap2Name": "Shape",
-      "ap1ID": "id-76889",
-      "ap2ID": "id-76899"
-    },
-    {
       "ap2Name": "x",
       "ap1ID": "id-76899",
       "ap2ID": "id-76908"
-    },
-    {
-      "ap2Name": "zDist",
-      "ap1ID": "id-76908",
-      "ap2ID": "id-76933"
     },
     {
       "ap2Name": "PivotPoint",
@@ -1732,9 +1847,29 @@
       "ap2ID": "id-76660"
     },
     {
-      "ap2Name": "ShapeToExplode",
-      "ap1ID": "id-76933",
-      "ap2ID": "id-76647"
+      "ap2Name": "Shape 2",
+      "ap1ID": "id-76660",
+      "ap2ID": "id-76620"
+    },
+    {
+      "ap2Name": "Input",
+      "ap1ID": "id-77134",
+      "ap2ID": "id-77150"
+    },
+    {
+      "ap2Name": "Input",
+      "ap1ID": "id-77143",
+      "ap2ID": "id-76652"
+    },
+    {
+      "ap2Name": "selection",
+      "ap1ID": "id-77143",
+      "ap2ID": "id-77134"
+    },
+    {
+      "ap2Name": "Shape 3",
+      "ap1ID": "id-77150",
+      "ap2ID": "id-76620"
     }
   ],
   "unitsKey": "MM",
